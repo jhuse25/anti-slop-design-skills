@@ -12,15 +12,16 @@ design decisions **before** generation and verify them **after** — across thre
 
 | Skill | Medium | What it kills |
 |---|---|---|
-| [`factory-anti-slop`](skills/factory-anti-slop/SKILL.md) | Web UI / landing pages / apps | AI font, neon glow, identical cards, centered-hero cliché, fake round numbers, filler copy |
-| [`factory-anti-slop-decks`](skills/factory-anti-slop-decks/SKILL.md) | Slide decks (PPTX, Google Slides, HTML/reveal) | Title + 4 bullets, bullet soup, one repeated layout, rainbow charts, empty "Thanks / Questions?" slide |
-| [`factory-anti-slop-docs`](skills/factory-anti-slop-docs/SKILL.md) | Documents (DOCX, Google Docs, PDF) | Essay-that-repeats-the-prompt, bold-bombing, "Furthermore/Moreover", bullets for everything, Calibri 11 |
+| [`anti-slop-web`](skills-en/anti-slop-web/SKILL.md) | Web UI / landing pages / apps | AI font, neon glow, identical cards, centered-hero cliché, fake round numbers, filler copy |
+| [`anti-slop-decks`](skills-en/anti-slop-decks/SKILL.md) | Slide decks (PPTX, Google Slides, HTML/reveal) | Title + 4 bullets, bullet soup, one repeated layout, rainbow charts, empty "Thanks / Questions?" slide |
+| [`anti-slop-docs`](skills-en/anti-slop-docs/SKILL.md) | Documents (DOCX, Google Docs, PDF) | Essay-that-repeats-the-prompt, bold-bombing, "Furthermore/Moreover", bullets for everything, Calibri 11 |
 
 They work with **any LLM or coding agent** — Claude Code, Cursor, Windsurf, Copilot, or a raw
 system prompt. See [INSTALL.md](INSTALL.md).
 
-> Note: the skill files are written in Spanish (their working language), but the design concepts are
-> language-neutral and every modern model reads them without translation.
+> **Languages.** English skills live in [`skills-en/`](skills-en/) and are the primary versions. The
+> original Spanish skills (`factory-anti-slop*`, the canonical source) live in [`skills/`](skills/).
+> Both are equivalent; use whichever your team reads best.
 
 ---
 

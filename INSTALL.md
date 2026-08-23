@@ -13,26 +13,28 @@ section is the universal fallback that works with any LLM.
 
 Claude Code auto-discovers skills placed in a `skills/` directory under `.claude/`.
 
+Use `skills-en/` for the English versions (or `skills/` for the Spanish originals).
+
 **Project scope** (this repo's skills available inside one project):
 
 ```bash
 mkdir -p .claude/skills
-cp -r anti-slop-design-skills/skills/* .claude/skills/
+cp -r anti-slop-design-skills/skills-en/* .claude/skills/
 ```
 
 **User scope** (available in every project on your machine):
 
 ```bash
 # macOS / Linux
-cp -r anti-slop-design-skills/skills/* ~/.claude/skills/
+cp -r anti-slop-design-skills/skills-en/* ~/.claude/skills/
 
 # Windows (PowerShell)
-Copy-Item -Recurse anti-slop-design-skills\skills\* $HOME\.claude\skills\
+Copy-Item -Recurse anti-slop-design-skills\skills-en\* $HOME\.claude\skills\
 ```
 
-Then invoke by name, e.g. `factory-anti-slop` when building a UI, `factory-anti-slop-decks` for a
-deck, `factory-anti-slop-docs` for a document. Claude reads the `description:` in each file's
-frontmatter to decide relevance, so it will also surface them on its own during design work.
+Then invoke by name, e.g. `anti-slop-web` when building a UI, `anti-slop-decks` for a deck,
+`anti-slop-docs` for a document. Claude reads the `description:` in each file's frontmatter to decide
+relevance, so it will also surface them on its own during design work.
 
 ---
 
@@ -76,9 +78,9 @@ output against.
 
 ```
 1. Pick the skill for your medium:
-     web UI ............ factory-anti-slop
-     slide deck ........ factory-anti-slop-decks
-     document .......... factory-anti-slop-docs
+     web UI ............ anti-slop-web
+     slide deck ........ anti-slop-decks
+     document .......... anti-slop-docs
 
 2. PART A — generate the source-of-truth (DESIGN.md / DECK.md / DOC.md):
      - set the 3 dials (1-10)
