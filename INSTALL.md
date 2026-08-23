@@ -1,55 +1,57 @@
-# Install & use — for any model or agent
+# Install & use — any model, any tool
 
-A skill here is a single self-contained `SKILL.md` file. "Installing" it means making sure the model
-reads that file into its context **before** it generates, and then applying the file's three parts
-(A: build the source-of-truth, B: produce against it, C: pre-flight before shipping).
+[README.md](README.md) covers the Claude Code plugin and the install script. This file covers
+everything else: other coding agents and raw LLMs. A skill here is a single self-contained
+`SKILL.md`; "installing" it means making the model read that file into context before it generates,
+then applying the file's three parts (A: build the source-of-truth, B: produce against it, C:
+pre-flight before shipping). There is nothing to compile and no runtime.
 
-There is nothing to compile and no runtime. Below are the paths for the common tools; the last
-section is the universal fallback that works with any LLM.
+The three skills:
+
+| Skill | Medium |
+|---|---|
+| `antislop-web` | web UI / landing pages / apps |
+| `antislop-decks` | slide decks (PPTX, Google Slides, HTML/reveal) |
+| `antislop-docs` | documents (DOCX, Google Docs, PDF) |
+
+The two agents (`presentation-architect`, `document-architect`) live in `agents/`; they direct,
+audit and **build** the real deck/document end-to-end by loading the matching skill.
 
 ---
 
-## Claude Code
+## Claude Code (manual, without the plugin)
 
-Claude Code auto-discovers skills placed in a `skills/` directory under `.claude/`.
-
-Use `skills-en/` for the English versions (or `skills/` for the Spanish originals).
-
-**Project scope** (this repo's skills available inside one project):
+If you don't want the plugin from the README, copy the files straight in:
 
 ```bash
-mkdir -p .claude/skills
-cp -r anti-slop-design-skills/skills-en/* .claude/skills/
+# macOS / Linux / Git Bash
+cp -r anti-slop-design-skills/skills/* ~/.claude/skills/
+cp -r anti-slop-design-skills/agents/* ~/.claude/agents/
 ```
 
-**User scope** (available in every project on your machine):
-
-```bash
-# macOS / Linux
-cp -r anti-slop-design-skills/skills-en/* ~/.claude/skills/
-
-# Windows (PowerShell)
-Copy-Item -Recurse anti-slop-design-skills\skills-en\* $HOME\.claude\skills\
+```powershell
+# Windows PowerShell
+Copy-Item -Recurse anti-slop-design-skills\skills\* $HOME\.claude\skills\
+Copy-Item -Recurse anti-slop-design-skills\agents\* $HOME\.claude\agents\
 ```
 
-Then invoke by name, e.g. `anti-slop-web` when building a UI, `anti-slop-decks` for a deck,
-`anti-slop-docs` for a document. Claude reads the `description:` in each file's frontmatter to decide
-relevance, so it will also surface them on its own during design work.
+Invoke by name — `antislop-web`, `antislop-decks`, `antislop-docs`. Claude reads each file's
+`description:` frontmatter to surface them on its own during design work.
 
 ---
 
 ## Cursor / Windsurf / Copilot (and other IDE agents)
 
-These tools don't have a skills loader, so wire the file in as a rule / context document:
+These have no skills loader, so wire the file in as a rule / context document:
 
-- **Cursor** — add the `SKILL.md` content to a `.cursor/rules/*.mdc` file (or paste it into
-  `.cursorrules`), scoped to the file globs where you build UI / decks / docs.
+- **Cursor** — add the `SKILL.md` content to a `.cursor/rules/*.mdc` file (or `.cursorrules`), scoped
+  to the globs where you build UI / decks / docs.
 - **Windsurf** — add it to `.windsurfrules`.
-- **GitHub Copilot** — put the content in `.github/copilot-instructions.md`.
+- **GitHub Copilot** — add it to `.github/copilot-instructions.md`.
 
-In all three, the mechanism is the same: the file's text becomes standing context the model reads
-before generating. You can trim to the parts you need (e.g. only the Part A dials + Part C
-checklist) if the rules budget is tight.
+In all three the mechanism is the same: the file's text becomes standing context the model reads
+before generating. Trim to the parts you need (e.g. the Part A dials + Part C checklist) if the
+rules budget is tight.
 
 ---
 
@@ -69,8 +71,7 @@ For API use, the `SKILL.md` body is your `system` message; the design brief is t
 
 When you dispatch a design task to a subagent, pass the relevant `SKILL.md` content in the
 subagent's prompt (subagents don't inherit the parent's loaded skills automatically in most
-frameworks). The Part C checklist doubles as the acceptance contract you verify the subagent's
-output against.
+frameworks). The Part C checklist doubles as the acceptance contract you verify the output against.
 
 ---
 
@@ -78,9 +79,9 @@ output against.
 
 ```
 1. Pick the skill for your medium:
-     web UI ............ anti-slop-web
-     slide deck ........ anti-slop-decks
-     document .......... anti-slop-docs
+     web UI ............ antislop-web
+     slide deck ........ antislop-decks
+     document .......... antislop-docs
 
 2. PART A — generate the source-of-truth (DESIGN.md / DECK.md / DOC.md):
      - set the 3 dials (1-10)
@@ -94,10 +95,5 @@ output against.
      - zero AI tells from the ban list
 ```
 
-## Adapting to your stack
-
-The skills name a specific stack (Next / Tailwind / shadcn for web; PPTX / Google Slides for decks;
-DOCX / Google Docs for docs) and reference some internal companion files that are not shipped here.
-None of that is load-bearing for the discipline. Keep the dials, the bans, the mandatory
-states/structure, the credible-data rule, and the signature element; swap the engine names for your
-own stack's equivalents.
+Decks and documents **inherit** the client's `DESIGN.md` (same brand, other medium), so generate the
+web design system first when a project spans several media.

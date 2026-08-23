@@ -1,0 +1,22 @@
+Anti-Slop Design Skills
+Copyright (c) 2026 jhuse25
+Licensed under the MIT License (see LICENSE).
+
+-------------------------------------------------------------------------------
+Lineage and attribution
+-------------------------------------------------------------------------------
+
+The design discipline in this kit was independently reimplemented after studying
+prior community work on "anti-slop" / "taste" design skills, notably:
+
+  - google-labs-code/stitch-skills   (Apache License 2.0)
+  - Leonxlnx/taste-skill             (community)
+
+This project does NOT redistribute code, prompts or assets from those projects.
+The skills here are original rewrites: the ideas (bias-correction dials, banning
+the AI tells, an affirmative signature element, a pre-flight gate) were rebuilt
+from scratch, extended to presentations and documents, and rewritten to be
+stack-agnostic with no external service or MCP dependency.
+
+Credit to those earlier projects for the direction. Any resemblance is in the
+discipline, not in the text.

@@ -1,0 +1,12 @@
+{
+  "name": "anti-slop-design-skills",
+  "description": "Design, presentation and document discipline that stops AI output from looking AI-generated. Three skills (web UI, decks, documents) plus two production agents.",
+  "version": "0.2.0",
+  "author": {
+    "name": "jhuse25",
+    "url": "https://github.com/jhuse25"
+  },
+  "homepage": "https://github.com/jhuse25/anti-slop-design-skills",
+  "license": "MIT",
+  "keywords": ["design", "anti-slop", "ui", "presentations", "documents", "skills", "agents"]
+}
